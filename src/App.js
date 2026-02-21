@@ -1,9 +1,12 @@
-
-import { Container, Content } from "./styles";
+import Inputs from "./components/Inputs"
+import buttons from "./components/Buttons"
+import { Container, Content } from "./styles"
 const App = () => {
   return (
     <Container className="App">
-      <Content>Ola</Content>
+      <Content>
+        <Inputs>Ola</Inputs>
+      </Content>
     </Container>
   )
 }

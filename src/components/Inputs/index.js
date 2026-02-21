@@ -1,6 +1,9 @@
+import { InputContainer } from "./styles"
 const Inputs = () => {
   return (
-    <div className="input">index</div>
+    <InputContainer>
+      <input></input>
+    </InputContainer>
   )
 }
 
