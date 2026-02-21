@@ -9,6 +9,7 @@ export const InputContainer = styled.div`
     justify-content: flex-end;
     font-size: 24px;
     font-family: Roboto;
+    border-radius: 8px 8px 0 0;
     
 
     input{
@@ -23,6 +24,6 @@ export const InputContainer = styled.div`
         font-family: Roboto; 
         padding: 0 10px;
         color: #FAFAFA;
-
+        border-radius: 8px 8px 0 0;
     }
 `

@@ -12,6 +12,7 @@ export const Container = styled.div`
 export const Content = styled.div`
     background-color: #ffff;
     width: 30%;
+    border-radius: 8px 8px 4px 4px;
 `
 
 export const Row = styled.div`

@@ -1,8 +1,8 @@
 import { InputContainer } from "./styles"
-const Inputs = () => {
+const Inputs = ({value}) => {
   return (
     <InputContainer>
-      <input></input>
+      <input disabled value = {value}></input>
     </InputContainer>
   )
 }

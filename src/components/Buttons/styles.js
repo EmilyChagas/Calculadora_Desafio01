@@ -11,4 +11,8 @@ export const ButtonContainer = styled.button`
     border-radius: 4px;
     margin: 1px;
     flex: 1;
+
+    &:hover{
+        opacity: 0.6;
+    }
 `
