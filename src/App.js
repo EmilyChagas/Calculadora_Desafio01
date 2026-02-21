@@ -7,10 +7,36 @@ import { useState } from "react"
 const App = () => {
   const [currentNumber, setCurrentNumber]= useState('0')
   const handleAddNumber = (num) =>{
-    setCurrentNumber(prev => `${num}${prev ==='0'? '': prev }` )
+    setCurrentNumber(prev => `${prev ==='0'? '': prev }${num}` )
   }
   const handleClear = () => {
     setCurrentNumber('0')
+    setFirstNumber('0')
+    setOperation("")
+  }
+  const [firstNumber, setFirstNumber ] = useState('0')
+  const handleSumNumber = () => {
+    if(firstNumber === '0'){
+      setFirstNumber (String(currentNumber))
+      setCurrentNumber('0')
+      setOperation('+')
+    } else{
+        const sum = Number(firstNumber) + Number(currentNumber)
+        setCurrentNumber(String(sum))
+        setOperation("")
+    }
+  }
+  const [operation, setOperation] = useState("")
+  const handleEquals = () => {
+    if(firstNumber !== '0' && operation !== "" && currentNumber !== '0'){
+      switch(operation){
+        case '+': 
+          handleSumNumber()
+          break
+        default: 
+          break
+      }
+    } 
   }
   return (
     <Container className="App">
@@ -38,13 +64,13 @@ const App = () => {
           <Buttons label= "1"  onClick={() => handleAddNumber('1')}/>
           <Buttons label= "2"  onClick={() => handleAddNumber('2')}/>
           <Buttons label= "3"  onClick={() => handleAddNumber('3')}/>
-          <Buttons label= "+"  onClick={() => handleAddNumber('+')}/>
+          <Buttons label= "+"  onClick={handleSumNumber}/>
         </Row>
         <Row>
           <Buttons label= ","  onClick={() => handleAddNumber(',')}/>
           <Buttons label= "0"  onClick={() => handleAddNumber('0')}/>
           <Buttons label= "%"  onClick={() => handleAddNumber(',')}/>
-          <Buttons label= "=" onClick={() => handleAddNumber('=')}/>
+          <Buttons label= "=" onClick={handleEquals}/>
         </Row>
       </Content>
     </Container>
