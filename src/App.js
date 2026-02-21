@@ -1,10 +1,11 @@
 
-
-function App() {
+import { Container, Content } from "./styles";
+const App = () => {
   return (
-    <div className="App">
-    </div>
-  );
+    <Container className="App">
+      <Content>Ola</Content>
+    </Container>
+  )
 }
 
 export default App;
