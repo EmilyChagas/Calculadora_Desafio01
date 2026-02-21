@@ -1,7 +1,10 @@
-const buttons = () => {
+import { ButtonContainer } from "./styles"
+const Buttons = ({label, onClick}) => {
   return (
-    <div className="button">index</div>
+    <ButtonContainer onClick={onClick}> 
+        {label}
+    </ButtonContainer>
   )
 }
 
-export default buttons
+export default Buttons
